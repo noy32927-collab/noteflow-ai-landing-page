@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoteFlow AI — AI Meeting Assistant for Notes, Summaries & Tasks</title>
+<meta name="description" content="NoteFlow AI automatically records, transcribes, and summarizes your meetings — then turns conversations into action items. Start your free trial today.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="NoteFlow AI — Never Take Meeting Notes Again">
+<meta property="og:description" content="AI automatically records, summarizes, and organizes every meeting.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='bold' font-size='18' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          primary: '#2563EB',
+          primaryDark: '#1D4ED8',
+          secondary: '#111827',
+          accent: '#F8FAFC',
+          success: '#16A34A',
+          borderc: '#E5E7EB',
+          bodyGray: '#4B5563',
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; }
+
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+  .faq-item.open .faq-answer {
+    max-height: 300px;
+  }
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+  }
+  .faq-icon {
+    transition: transform 0.2s ease;
+  }
+</style>
+<noscript>
+<style>[data-reveal] { opacity: 1 !important; transform: none !important; }</style>
+</noscript>
+</head>
+<body class="bg-white text-secondary antialiased">
+
+<!-- Header -->
+<header class="sticky top-0 z-50 bg-white/80 backdrop-blur border-b border-borderc">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+    <a href="#" class="text-lg font-bold tracking-tight">NoteFlow <span class="text-primary">AI</span></a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-bodyGray">
+      <a href="#features" class="hover:text-secondary transition">Features</a>
+      <a href="#pricing" class="hover:text-secondary transition">Pricing</a>
+      <a href="#faq" class="hover:text-secondary transition">FAQ</a>
+    </nav>
+    <a href="#final-cta" class="inline-flex items-center rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:bg-primaryDark transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+      Start Free Trial
+    </a>
+  </div>
+</header>
+
+<main>
+
+  <!-- Hero -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-12 items-center">
+    <div data-reveal>
+      <h1 class="text-4xl md:text-5xl lg:text-[56px] font-extrabold leading-[1.1] tracking-tight">
+        Never Take Meeting Notes Again.
+      </h1>
+      <p class="mt-6 text-lg md:text-xl text-bodyGray leading-relaxed">
+        AI automatically records, summarizes, and organizes every meeting —
+        so you can focus on the conversation, not the keyboard.
+      </p>
+      <div class="mt-8 flex flex-col sm:flex-row items-start sm:items-center gap-3">
+        <a href="#final-cta" class="inline-flex items-center justify-center rounded-lg bg-primary px-6 py-3 text-base font-semibold text-white hover:bg-primaryDark hover:scale-[1.02] transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+          Start Free Trial
+        </a>
+        <span class="text-sm text-bodyGray">No credit card required</span>
+      </div>
+    </div>
+
+    <div data-reveal class="rounded-xl border border-borderc shadow-sm overflow-hidden bg-accent">
+      <!-- Faux browser / dashboard mockup -->
+      <div class="flex items-center gap-1.5 px-4 py-3 border-b border-borderc bg-white">
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="h-3 w-32 bg-secondary/80 rounded"></div>
+          <div class="h-6 w-20 bg-primary/10 rounded text-primary text-xs flex items-center justify-center font-semibold">Summary</div>
+        </div>
+        <div class="space-y-2">
+          <div class="h-2.5 w-full bg-borderc rounded"></div>
+          <div class="h-2.5 w-5/6 bg-borderc rounded"></div>
+          <div class="h-2.5 w-3/4 bg-borderc rounded"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="rounded-lg border border-borderc p-3 bg-white">
+            <div class="h-2 w-16 bg-success/60 rounded mb-2"></div>
+            <div class="h-2 w-full bg-borderc rounded"></div>
+          </div>
+          <div class="rounded-lg border border-borderc p-3 bg-white">
+            <div class="h-2 w-16 bg-primary/50 rounded mb-2"></div>
+            <div class="h-2 w-full bg-borderc rounded"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logos -->
+  <section class="border-t border-b border-borderc bg-accent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12" data-reveal>
+      <p class="text-center text-sm font-medium text-bodyGray mb-8">Trusted by 500+ companies</p>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 items-center justify-items-center opacity-70">
+        <span class="text-lg font-bold text-bodyGray">Contoso</span>
+        <span class="text-lg font-bold text-bodyGray">Acme Corp</span>
+        <span class="text-lg font-bold text-bodyGray">Globex</span>
+        <span class="text-lg font-bold text-bodyGray">Initech</span>
+        <span class="text-lg font-bold text-bodyGray">Northwind</span>
+        <span class="text-lg font-bold text-bodyGray">Vertex Labs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -> Solution -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 grid md:grid-cols-2 gap-12 items-center">
+    <div data-reveal>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight leading-tight">
+        Meetings are important.<br class="hidden md:block"> Taking notes shouldn't be.
+      </h2>
+      <p class="mt-5 text-lg text-bodyGray leading-relaxed">
+        Manual notes mean missed details, forgotten decisions, and hours lost
+        after every call. NoteFlow AI captures everything automatically — so
+        nothing falls through the cracks.
+      </p>
+    </div>
+    <div data-reveal class="grid grid-cols-2 gap-4">
+      <div class="rounded-xl border border-borderc p-5">
+        <p class="text-xs font-semibold text-bodyGray uppercase tracking-wide mb-3">Before</p>
+        <div class="space-y-2">
+          <div class="h-2 w-full bg-borderc rounded"></div>
+          <div class="h-2 w-4/5 bg-borderc rounded"></div>
+          <div class="h-2 w-2/3 bg-borderc rounded"></div>
+          <div class="h-2 w-full bg-borderc rounded"></div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-primary/30 bg-primary/5 p-5">
+        <p class="text-xs font-semibold text-primary uppercase tracking-wide mb-3">With NoteFlow</p>
+        <div class="space-y-2">
+          <div class="h-2 w-full bg-primary/40 rounded"></div>
+          <div class="h-2 w-4/5 bg-primary/40 rounded"></div>
+          <div class="h-2 w-2/3 bg-success/50 rounded"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="bg-accent border-t border-b border-borderc">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+      <h2 data-reveal class="text-3xl md:text-4xl font-bold tracking-tight text-center">
+        Everything you need. Nothing you don't.
+      </h2>
+      <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <div data-reveal class="bg-white rounded-xl border border-borderc p-6 hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">AI Recording</h3>
+          <p class="text-bodyGray text-sm leading-relaxed">Automatically joins your calls and records every word — on Zoom, Meet, or Teams.</p>
+        </div>
+
+        <div data-reveal class="bg-white rounded-xl border border-borderc p-6 hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Automatic Summary</h3>
+          <p class="text-bodyGray text-sm leading-relaxed">Get a clear, structured summary the moment your meeting ends.</p>
+        </div>
+
+        <div data-reveal class="bg-white rounded-xl border border-borderc p-6 hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Action Items</h3>
+          <p class="text-bodyGray text-sm leading-relaxed">AI identifies tasks and assigns owners, automatically.</p>
+        </div>
+
+        <div data-reveal class="bg-white rounded-xl border border-borderc p-6 hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-2.13a4 4 0 10-4-4 4 4 0 004 4zm6 0a4 4 0 10-4-4"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Team Workspace</h3>
+          <p class="text-bodyGray text-sm leading-relaxed">Share notes, decisions, and follow-ups with your whole team in one place.</p>
+        </div>
+
+        <div data-reveal class="bg-white rounded-xl border border-borderc p-6 hover:shadow-md hover:-translate-y-1 transition">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">Search Everything</h3>
+          <p class="text-bodyGray text-sm leading-relaxed">Find any moment from any meeting in seconds — just search.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard Preview -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28 text-center">
+    <h2 data-reveal class="text-3xl md:text-4xl font-bold tracking-tight">See your meetings, organized automatically.</h2>
+    <p data-reveal class="mt-4 text-lg text-bodyGray max-w-2xl mx-auto">One dashboard for every recording, summary, and task — always up to date.</p>
+
+    <div data-reveal class="mt-12 rounded-2xl border border-borderc shadow-lg overflow-hidden bg-white text-left max-w-4xl mx-auto">
+      <div class="flex items-center gap-1.5 px-4 py-3 border-b border-borderc bg-accent">
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+        <span class="w-3 h-3 rounded-full bg-borderc"></span>
+      </div>
+      <div class="p-8 grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-1 space-y-3">
+          <div class="h-2.5 w-24 bg-secondary/70 rounded"></div>
+          <div class="h-9 rounded-lg bg-primary/10 border border-primary/20"></div>
+          <div class="h-9 rounded-lg bg-accent border border-borderc"></div>
+          <div class="h-9 rounded-lg bg-accent border border-borderc"></div>
+        </div>
+        <div class="md:col-span-2 space-y-4">
+          <div class="h-3 w-40 bg-secondary/80 rounded"></div>
+          <div class="space-y-2">
+            <div class="h-2.5 w-full bg-borderc rounded"></div>
+            <div class="h-2.5 w-5/6 bg-borderc rounded"></div>
+            <div class="h-2.5 w-2/3 bg-borderc rounded"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2">
+            <div class="h-16 rounded-lg bg-success/10 border border-success/20"></div>
+            <div class="h-16 rounded-lg bg-primary/10 border border-primary/20"></div>
+            <div class="h-16 rounded-lg bg-accent border border-borderc"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="bg-accent border-t border-b border-borderc">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+      <h2 data-reveal class="text-3xl md:text-4xl font-bold tracking-tight text-center">Loved by teams who hate wasting time.</h2>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <blockquote data-reveal class="bg-white rounded-xl border border-borderc p-6">
+          <p class="text-bodyGray leading-relaxed">"NoteFlow saved our team 5+ hours a week. It's like having a personal assistant in every meeting."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm font-semibold">SC</span>
+            <div class="text-sm">
+              <p class="font-semibold text-secondary">Sarah Chen</p>
+              <p class="text-bodyGray">Startup Founder</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote data-reveal class="bg-white rounded-xl border border-borderc p-6">
+          <p class="text-bodyGray leading-relaxed">"I never worry about missing action items anymore. Everything is captured and assigned automatically."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm font-semibold">ML</span>
+            <div class="text-sm">
+              <p class="font-semibold text-secondary">Marcus Lee</p>
+              <p class="text-bodyGray">Product Manager</p>
+            </div>
+          </footer>
+        </blockquote>
+
+        <blockquote data-reveal class="bg-white rounded-xl border border-borderc p-6">
+          <p class="text-bodyGray leading-relaxed">"Our team went from scattered notes to one shared source of truth overnight."</p>
+          <footer class="mt-5 flex items-center gap-3">
+            <span class="w-9 h-9 rounded-full bg-primary/20 flex items-center justify-center text-primary text-sm font-semibold">PA</span>
+            <div class="text-sm">
+              <p class="font-semibold text-secondary">Priya Anand</p>
+              <p class="text-bodyGray">Marketing Lead</p>
+            </div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="max-w-7xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+    <h2 data-reveal class="text-3xl md:text-4xl font-bold tracking-tight text-center">Simple pricing. No surprises.</h2>
+
+    <div class="mt-14 grid md:grid-cols-3 gap-6 items-start">
+
+      <div data-reveal class="rounded-xl border border-borderc p-8">
+        <h3 class="text-lg font-semibold">Free</h3>
+        <p class="text-bodyGray text-sm mt-1">For individuals getting started.</p>
+        <p class="mt-6 text-4xl font-extrabold">$0</p>
+        <ul class="mt-6 space-y-3 text-sm text-bodyGray">
+          <li class="flex gap-2"><span class="text-success">✓</span> 5 meetings / month</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> Basic summaries</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> 1 user</li>
+        </ul>
+        <a href="#final-cta" class="mt-8 block text-center rounded-lg border border-borderc py-3 font-semibold hover:bg-accent transition focus:outline-none focus:ring-2 focus:ring-primary">Start Free</a>
+      </div>
+
+      <div data-reveal class="rounded-xl border-2 border-primary p-8 relative shadow-md">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-semibold px-3 py-1 rounded-full">Most Popular</span>
+        <h3 class="text-lg font-semibold">Pro</h3>
+        <p class="text-bodyGray text-sm mt-1">For professionals who live in meetings.</p>
+        <p class="mt-6 text-4xl font-extrabold">$19<span class="text-base font-medium text-bodyGray">/mo</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-bodyGray">
+          <li class="flex gap-2"><span class="text-success">✓</span> Unlimited meetings</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> Action item automation</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> Priority support</li>
+        </ul>
+        <a href="#final-cta" class="mt-8 block text-center rounded-lg bg-primary text-white py-3 font-semibold hover:bg-primaryDark transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">Start Free Trial</a>
+      </div>
+
+      <div data-reveal class="rounded-xl border border-borderc p-8">
+        <h3 class="text-lg font-semibold">Business</h3>
+        <p class="text-bodyGray text-sm mt-1">For teams that need to move together.</p>
+        <p class="mt-6 text-4xl font-extrabold">$29<span class="text-base font-medium text-bodyGray">/user/mo</span></p>
+        <ul class="mt-6 space-y-3 text-sm text-bodyGray">
+          <li class="flex gap-2"><span class="text-success">✓</span> Team workspace</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> Admin controls</li>
+          <li class="flex gap-2"><span class="text-success">✓</span> SOC 2 compliance</li>
+        </ul>
+        <a href="mailto:sales@noteflow.ai" class="mt-8 block text-center rounded-lg border border-borderc py-3 font-semibold hover:bg-accent transition focus:outline-none focus:ring-2 focus:ring-primary">Contact Sales</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-accent border-t border-b border-borderc">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20 md:py-28">
+      <h2 data-reveal class="text-3xl md:text-4xl font-bold tracking-tight text-center mb-12">Frequently Asked Questions</h2>
+
+      <div class="space-y-3">
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            Is my meeting data secure?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">Yes. All recordings and transcripts are encrypted in transit and at rest, and we're SOC 2 compliant.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            Which video platforms do you support?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">NoteFlow works with Zoom, Google Meet, and Microsoft Teams.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            Can I cancel anytime?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">Yes, you can cancel or change your plan at any time — no long-term contracts.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            How accurate is the AI transcription?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">NoteFlow delivers industry-leading accuracy across accents, languages, and technical vocabulary.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            Do you offer a free trial?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">Yes, every plan starts with a 14-day free trial — no credit card required.</p>
+          </div>
+        </div>
+
+        <div class="faq-item bg-white rounded-xl border border-borderc" data-reveal>
+          <button class="faq-toggle w-full flex items-center justify-between text-left px-6 py-5 font-semibold focus:outline-none focus:ring-2 focus:ring-primary rounded-xl" aria-expanded="false">
+            Can my whole team use one account?
+            <span class="faq-icon text-primary text-xl leading-none">+</span>
+          </button>
+          <div class="faq-answer px-6">
+            <p class="pt-5 pb-5 text-bodyGray text-sm leading-relaxed">Yes, our Business plan is built for shared team workspaces.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section id="final-cta" class="bg-secondary">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-20 md:py-28 text-center" data-reveal>
+      <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">Start your free trial today.</h2>
+      <p class="mt-4 text-lg text-white/70">Join 500+ teams already saving hours every week with NoteFlow AI.</p>
+      <a href="#" class="mt-8 inline-flex items-center justify-center rounded-lg bg-primary px-8 py-3.5 text-base font-semibold text-white hover:bg-primaryDark hover:scale-[1.02] transition focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-secondary">
+        Start Free Trial
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-white border-t border-borderc">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-bodyGray">© 2026 NoteFlow AI. All rights reserved.</p>
+    <div class="flex items-center gap-6 text-sm text-bodyGray">
+      <a href="#" class="hover:text-secondary transition">Privacy Policy</a>
+      <a href="#" class="hover:text-secondary transition">Terms of Service</a>
+      <a href="#" class="hover:text-secondary transition">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
